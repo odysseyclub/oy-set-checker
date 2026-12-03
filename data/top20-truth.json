@@ -1,0 +1,23 @@
+{"note":"12/3 메인 세션이 상품명만 보고 정한 정답(상세 페이지는 Cloudflare 확인 화면으로 열람 불가). same=같은 제품으로 셀 용량(본품 제외), other=계산에서 빼는 다른 증정. ambiguous=true는 상세 확인 전 추정.",
+"items":[
+{"rank":1,"main":100,"unit":"ml","same":[100],"other":["크림10g"]},
+{"rank":2,"main":100,"unit":"ml","same":[15],"other":["시카에센스 7.5ml"],"ambiguous":true,"why":"본품이 크림이고 증정이 「크림 15ml」라 같은 제품 미니로 봄"},
+{"rank":3,"main":150,"unit":"ml","same":[],"other":["토너 50ml"]},
+{"rank":4,"main":50,"unit":"ml","same":[50],"other":["안경만두 리유저블백"],"ambiguous":true,"why":"「50ml 리필 기획」을 본품 50ml + 리필 50ml로 봄"},
+{"rank":5,"main":50,"unit":"ml","same":[50,50,15,15],"other":["마스크팩2매"]},
+{"rank":6,"main":30,"unit":"ml","same":[68],"other":[]},
+{"rank":7,"main":55,"unit":"g","same":[4.5,4.5],"other":["앰플 마스크 1ea"]},
+{"rank":8,"main":25,"unit":"ml","same":[25],"other":[]},
+{"rank":9,"main":80,"unit":"ml","same":[10],"other":["클렌징폼 30g"]},
+{"rank":10,"main":300,"unit":"ml","same":[30],"other":["캡슐토너 25ml"]},
+{"rank":11,"main":100,"unit":"ml","same":[100],"other":["크림10ml","패드2매"]},
+{"rank":12,"main":50,"unit":"ml","same":[50],"other":[]},
+{"rank":13,"main":160,"unit":"ml","same":[20],"other":["밀크밤 3ml*3"]},
+{"rank":14,"main":50,"unit":"ml","same":[50],"other":["톤업 선세럼 30ml"]},
+{"rank":15,"main":100,"unit":"ml","same":[],"other":["파우치","시카 토너 50ml","히알루 세럼 3ml"]},
+{"rank":16,"main":320,"unit":"ml","same":[320],"other":[]},
+{"rank":17,"main":50,"unit":"ml","same":[50,50,20,20],"other":["인텐시브크림20ml"]},
+{"rank":18,"main":60,"unit":"ml","same":[60,10],"other":["세럼10ml"],"ambiguous":true,"why":"「더블기획」=본품 2개, 「+10ml」는 같은 크림 미니로 봄"},
+{"rank":19,"main":75,"unit":"ml","same":[75],"other":["크림","PDRN원데이"],"why":"「더블」과 「+리필」은 같은 것으로 보고 한 번만 셈"},
+{"rank":20,"main":30,"unit":"ml","same":[30],"other":["크림 30ml","마스크1매"]}
+]}

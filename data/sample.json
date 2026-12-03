@@ -1,0 +1,8 @@
+{"checked_at":"2026-12-03T16:00+09:00","items":[
+{"rank":1,"goodsNo":"A000000000001","name":"예시 가나다 수분 세럼 50ml 한정기획 (+30ml 증정)","option":"기획","composition_raw":"본품 50ml + 리필 30ml","list_price":52000,"sale_price":34220,"badges":[],"single":{"goodsNo":"A000000000002","name":"예시 가나다 수분 세럼 50ml","volume":50,"unit":"ml","price":25000,"discounted":false},"single_note":"","notes":""},
+{"rank":2,"goodsNo":"A000000000003","name":"예시 라마바 마스크팩 10+2매 기획","option":"기획","composition_raw":"10매 + 2매","list_price":14000,"sale_price":9900,"badges":[],"single":{"goodsNo":"A000000000004","name":"예시 라마바 마스크팩 10매","volume":10,"unit":"매","price":10000,"discounted":false},"single_note":"","notes":""},
+{"rank":3,"goodsNo":"A000000000005","name":"예시 사아자 선크림 50ml 단독기획","option":"기획","composition_raw":"본품 50ml","list_price":36000,"sale_price":30500,"badges":[],"single":{"goodsNo":"A000000000006","name":"예시 사아자 선크림 50ml","volume":50,"unit":"ml","price":30000,"discounted":false},"single_note":"","notes":""},
+{"rank":4,"goodsNo":"A000000000007","name":"예시 차카타 토너 200ml 기획","option":"기획","composition_raw":"토너 200ml","list_price":32000,"sale_price":30000,"badges":[],"single":{"goodsNo":"A000000000008","name":"예시 차카타 토너 200ml","volume":200,"unit":"ml","price":25000,"discounted":true},"single_note":"단품이 세일 중","notes":""},
+{"rank":5,"goodsNo":"A000000000009","name":"예시 파하 크림 50ml 기획 (+파우치 증정)","option":"기획","composition_raw":"크림 50ml +파우치 증정","list_price":30000,"sale_price":20000,"badges":[],"single":null,"single_note":"같은 구성의 단품이 없음","notes":""},
+{"rank":6,"goodsNo":"A000000000010","name":"예시 앰플 세트 (용량 표기 없음)","option":"세트","composition_raw":"앰플 세트 구성","list_price":40000,"sale_price":28000,"badges":[],"single":null,"single_note":"","notes":""}
+]}

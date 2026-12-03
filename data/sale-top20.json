@@ -1,0 +1,383 @@
+{
+ "checked_at": "2026-12-03T15:38:00+09:00",
+ "source": "oliveyoung.co.kr home page cards only (/store/main/main.do), read once with operator approval; detail pages blocked by Cloudflare human check, not bypassed",
+ "items": [
+  {
+   "rank": 1,
+   "goodsNo": "A000001004341",
+   "name": "[26년 어워즈/1위 미스트] 달바 퍼스트 스프레이 세럼 펩타이드 100ml 어워즈 한정기획(+100ml +크림10g)",
+   "option": null,
+   "composition_raw": "(+100ml +크림10g)",
+   "list_price": 59800,
+   "sale_price": 32900,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001004341",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 2,
+   "goodsNo": "A000001002019",
+   "name": "라로슈포제 시카플라스트 멀티 리페어 크림 100ml 기획 (+크림 15ml+시카에센스 7.5ml)",
+   "option": null,
+   "composition_raw": "(+크림 15ml+시카에센스 7.5ml)",
+   "list_price": 52000,
+   "sale_price": 37100,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001002019",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 3,
+   "goodsNo": "A000000239660",
+   "name": "피지오겔 DMT 페이셜 크림 150ml 기획(+토너 50ml)",
+   "option": null,
+   "composition_raw": "(+토너 50ml)",
+   "list_price": 47500,
+   "sale_price": 21500,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000000239660",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 4,
+   "goodsNo": "A000000200646",
+   "name": "[2026 어워즈]브링그린 징크테카 트러블 세럼 50ml 리필 어워즈 한정 기획(안경만두 리유저블백 랜덤증정)",
+   "option": null,
+   "composition_raw": "(안경만두 리유저블백 랜덤증정)",
+   "list_price": 56100,
+   "sale_price": 26600,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000000200646",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인). 홈 카드 가격이 '~' 표기(옵션별 가격 상이, 최저가로 보임): 정가 56,100원 ~ / 판매가 26,600원 ~. 대표 옵션 미확인."
+  },
+  {
+   "rank": 5,
+   "goodsNo": "A000001005325",
+   "name": "[2026 어워즈] 센텔리안24 마데카크림 타임리버스 어워즈 50ml 한정기획(+50ml*2+15ml*2+마스크팩2매)",
+   "option": null,
+   "composition_raw": "(+50ml*2+15ml*2+마스크팩2매)",
+   "list_price": 76000,
+   "sale_price": 29800,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001005325",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 6,
+   "goodsNo": "A000001002371",
+   "name": "[밀도탄력/대용량]차앤박 더마앤서 액티브 부스트 PDRN 앰플 30ml 기획(+68ml)",
+   "option": null,
+   "composition_raw": "(+68ml)",
+   "list_price": 49500,
+   "sale_price": 29210,
+   "badges": [
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001002371",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 7,
+   "goodsNo": "A000000265815",
+   "name": "[여배우 물광크림] 메디큐브 PDRN 핑크 콜라겐 캡슐크림 55g 기획 (+4.5g*2ea+앰플 마스크 1ea)",
+   "option": null,
+   "composition_raw": "(+4.5g*2ea+앰플 마스크 1ea)",
+   "list_price": 33300,
+   "sale_price": 22610,
+   "badges": [
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000000265815",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 8,
+   "goodsNo": "A000000206572",
+   "name": "[7일특가/눈가&목주름 케어] 바이오힐보 프로바이오덤 3D 리프팅 아이&링클 크림 25ml 더블기획",
+   "option": null,
+   "composition_raw": "더블기획",
+   "list_price": 35000,
+   "sale_price": 23280,
+   "badges": [
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000000206572",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인). composition_raw는 괄호 증정 문구가 없어 이름의 기획 표기만 인용."
+  },
+  {
+   "rank": 9,
+   "goodsNo": "A000000258834",
+   "name": "에스트라 아토베리어365 하이드로 수딩크림 80ml 기획 (+수딩크림 10ml+클렌징폼 30g)",
+   "option": null,
+   "composition_raw": "(+수딩크림 10ml+클렌징폼 30g)",
+   "list_price": 33000,
+   "sale_price": 25160,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000000258834",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 10,
+   "goodsNo": "A000001002385",
+   "name": "에스트라 아토베리어365 로션 300ml 기획(+로션 30ml+캡슐토너 25ml)",
+   "option": null,
+   "composition_raw": "(+로션 30ml+캡슐토너 25ml)",
+   "list_price": 59400,
+   "sale_price": 43170,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001002385",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 11,
+   "goodsNo": "A000001004505",
+   "name": "[어워즈 한정기획] 아누아 피디알엔 히알루론산 수분 캡슐 미스트 100ml 어워즈 더블기획 (+크림10ml +패드2매)",
+   "option": null,
+   "composition_raw": "(+크림10ml +패드2매)",
+   "list_price": 70000,
+   "sale_price": 29500,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001004505",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인). 홈 카드 가격이 '~' 표기(옵션별 가격 상이, 최저가로 보임): 정가 70,000원 ~ / 판매가 29,500원 ~. 대표 옵션 미확인."
+  },
+  {
+   "rank": 12,
+   "goodsNo": "A000000232725",
+   "name": "[생기톤업] 달바 핑크 톤업 선크림 듀오 기획 (50ml+50ml)",
+   "option": null,
+   "composition_raw": "(50ml+50ml)",
+   "list_price": 51000,
+   "sale_price": 32900,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000000232725",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 13,
+   "goodsNo": "A000001003985",
+   "name": "[12월올영픽/클렌징1위]비플레인 녹두 약산성 클렌징폼 160ml 어워즈 기획 (+폼 20ml+밀크밤 3ml*3)",
+   "option": null,
+   "composition_raw": "(+폼 20ml+밀크밤 3ml*3)",
+   "list_price": 26000,
+   "sale_price": 23950,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001003985",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 14,
+   "goodsNo": "A000001005206",
+   "name": "[5년 연속 1등] 라운드랩 자작나무 수분 선크림 50ml 1+1 어워즈 한정기획 (+톤업 선세럼 30ml)",
+   "option": null,
+   "composition_raw": "(+톤업 선세럼 30ml)",
+   "list_price": 25000,
+   "sale_price": 23900,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001005206",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 15,
+   "goodsNo": "A000001004805",
+   "name": "[어워즈] 라로슈포제 시카플라스트 밤 B5+ 100ml (+파우치+시카 토너 50ml+히알루 세럼 3ml)",
+   "option": null,
+   "composition_raw": "(+파우치+시카 토너 50ml+히알루 세럼 3ml)",
+   "list_price": 41000,
+   "sale_price": 28800,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001004805",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 16,
+   "goodsNo": "A000001005235",
+   "name": "[5년연속1위] 어노브 딥 데미지 리페어 헤어 마스크 (트리트먼트/헤어팩) 320ml 더블/듀오 기획",
+   "option": null,
+   "composition_raw": "더블/듀오 기획",
+   "list_price": 42000,
+   "sale_price": 28500,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001005235",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인). 홈 카드 가격이 '~' 표기(옵션별 가격 상이, 최저가로 보임): 정가 42,000원 ~ / 판매가 28,500원 ~. 대표 옵션 미확인. composition_raw는 괄호 증정 문구가 없어 이름의 기획 표기만 인용."
+  },
+  {
+   "rank": 17,
+   "goodsNo": "A000001005333",
+   "name": "토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈 한정기획(+리필50ml*2+세럼20ml*2+인텐시브크림20ml)",
+   "option": null,
+   "composition_raw": "(+리필50ml*2+세럼20ml*2+인텐시브크림20ml)",
+   "list_price": 50000,
+   "sale_price": 32400,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001005333",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 18,
+   "goodsNo": "A000001003698",
+   "name": "[어워즈7일특가/4년연속수상/수분천재크림] 에스네이처 아쿠아 스쿠알란 수분크림 60ml더블기획(+10ml+세럼10ml)",
+   "option": null,
+   "composition_raw": "(+10ml+세럼10ml)",
+   "list_price": 43000,
+   "sale_price": 20900,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001003698",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 19,
+   "goodsNo": "A000001005467",
+   "name": "[2026어워즈] 웰라쥬 리얼 히알루로닉 블루 100 앰플 75ml 더블 어워즈 한정기획(+리필+크림+PDRN원데이)",
+   "option": null,
+   "composition_raw": "(+리필+크림+PDRN원데이)",
+   "list_price": 50000,
+   "sale_price": 30900,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001005467",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  },
+  {
+   "rank": 20,
+   "goodsNo": "A000001004697",
+   "name": "[어워즈 수상] 아누아 피디알엔 히알루론산 캡슐 100 세럼 30ml 더블 어워즈 기획 (+크림 30ml +마스크1매)",
+   "option": null,
+   "composition_raw": "(+크림 30ml +마스크1매)",
+   "list_price": 57500,
+   "sale_price": 26900,
+   "badges": [
+    "베스트",
+    "세일",
+    "쿠폰",
+    "오늘드림"
+   ],
+   "path": "/store/goods/getGoodsDetail.do?goodsNo=A000001004697",
+   "single": null,
+   "single_note": "상세 페이지 확인 불가(사람 확인 화면)",
+   "notes": "홈 화면 목록 순서이며 판매 순위 아님. 홈 카드 텍스트만 읽음(상세 미확인)."
+  }
+ ]
+}
