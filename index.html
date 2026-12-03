@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기획 세트 판독기</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#666;font:16px/1.6 "Pretendard","Apple SD Gothic Neo",-apple-system,"Noto Sans KR",sans-serif;padding-bottom:84px}
+main{max-width:480px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em;color:#131518}
+.sub{margin:0 0 20px;color:#888;font-size:14px}
+fieldset{border:0;border-top:1px solid #ebebeb;padding:14px 0 6px;margin:0 0 16px}
+legend{font-weight:700;font-size:13px;padding:0 8px 0 0;color:#131518}
+label{display:block;font-size:13px;color:#888;margin:12px 0 4px}
+.row{display:flex;gap:8px;align-items:center}
+input,select,button,textarea,a.btn{font:inherit;min-height:48px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#131518;padding:0 12px;box-shadow:none}
+textarea{width:100%;min-height:96px;padding:10px 12px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#131518}
+input{width:100%;min-width:0}
+select{flex:0 0 84px}
+button,a.btn{cursor:pointer}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;font-size:14px;line-height:1.3;padding:6px 8px}
+.add{border-style:dashed;margin-top:8px;width:100%;color:#666}
+.tools{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.tools>*{flex:1 1 140px}
+#demo{background:#2f3030;border-color:#2f3030;color:#fff}
+.read{font-size:13px;color:#131518;border-left:3px solid #82dc28;padding-left:10px;margin:8px 0}
+.read .gr,.gr{color:#888}
+.read .nt{color:#ff7878}
+#out{border-top:1px solid #131518;padding-top:14px}
+h2{font-size:13px;margin:0 0 10px;color:#131518}
+.big{font:700 22px/1.4 Montserrat,"Pretendard","Apple SD Gothic Neo",sans-serif;color:#131518;margin:6px 0}
+.verdict{display:inline-block;background:#82dc28;color:#131518;border-radius:4px;font-size:20px;font-weight:700;padding:4px 12px;margin:8px 0}
+.verdict.warn,.chip.warn{background:#ff7878}
+.chip{display:inline-block;background:#82dc28;color:#131518;border-radius:4px;font-size:13px;font-weight:700;padding:0 8px;white-space:nowrap}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ebebeb;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:#131518;cursor:pointer}
+#bar .verdict{margin:0;font-size:16px}
+.warn-t{color:#ff7878;font-weight:700}
+p.l{margin:6px 0;border-bottom:1px solid #ebebeb;padding-bottom:6px}
+b{color:#131518}
+.note{font-size:13px;color:#888;border-left:3px solid #ebebeb;padding-left:10px;margin:18px 0}
+footer{font-size:12px;color:#888;margin-top:32px;border-top:1px solid #ebebeb;padding-top:12px}
+.ex{font-size:12px;color:#888}
+#cartsec{border-top:1px solid #131518;margin-top:24px;padding-top:14px}
+.crow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:10px 0 10px 10px;border-bottom:1px solid #ebebeb;border-left:3px solid transparent}
+.crow.flag{border-left-color:#ff7878}
+.crow .d{font-size:12px;color:#888}
+.crow button{min-height:32px;font-size:12px;padding:0 8px;color:#666}
+</style>
+</head>
+<body>
+<main>
+<h1>기획 세트 판독기</h1>
+<p class="sub">붙여 넣거나 숫자를 넣으면 1ml당 가격으로 단품과 비교합니다.</p>
+
+<label for="paste" style="margin-top:0;color:#131518;font-weight:700">올리브영 상품 링크나 공유 문구, 상품명을 붙여 넣으세요</label>
+<textarea id="paste" placeholder="예: 가나다 수분 세럼 50ml 한정기획 (+30ml 증정) 34,220원"></textarea>
+<div class="read" id="read" hidden></div>
+<div class="tools">
+  <a class="btn" id="open" target="_blank" rel="noopener noreferrer" hidden>올리브영에서 상품 열기</a>
+  <a class="btn" id="find" target="_blank" rel="noopener noreferrer" hidden>같은 제품 단품 찾기</a>
+</div>
+<div class="tools">
+  <button type="button" id="demo">예시 넣기</button>
+  <button type="button" id="clear">지우기</button>
+</div>
+<p class="ex" id="exlabel" hidden>예시는 지어낸 숫자와 상품명입니다. 실제 상품과 무관합니다.</p>
+
+<fieldset>
+  <legend>기획 세트</legend>
+  <label for="name">상품명 (복사·검색에 씀)</label>
+  <input id="name" type="text" placeholder="붙여 넣으면 채워집니다">
+  <label for="price">기획 세트 세일가 (원)</label>
+  <input id="price" inputmode="numeric" placeholder="예: 34220">
+  <label for="main">본품 용량</label>
+  <div class="row">
+    <input id="main" inputmode="decimal" placeholder="예: 50">
+    <select id="unit" aria-label="단위"><option>ml</option><option>g</option><option>매</option></select>
+  </div>
+  <label>같은 제품 증정·리필 용량</label>
+  <div id="gifts"></div>
+  <button type="button" class="add" id="addgift">+ 추가</button>
+  <label for="other">다른 증정품 (메모, 계산에 안 넣음)</label>
+  <input id="other" type="text" placeholder="예: 파우치">
+</fieldset>
+
+<fieldset>
+  <legend>단품 비교 (선택)</legend>
+  <label for="paste2">단품 링크·상품명·가격을 붙여 넣으세요</label>
+  <textarea id="paste2" style="min-height:64px" placeholder="예: 가나다 수분 세럼 50ml 25,000원"></textarea>
+  <div class="read" id="read2" hidden></div>
+  <label for="uprice">같은 본품 단품 가격 (원)</label>
+  <input id="uprice" inputmode="numeric" placeholder="예: 25000">
+  <label for="uvol">단품 용량</label>
+  <input id="uvol" inputmode="decimal" placeholder="예: 50">
+</fieldset>
+
+<fieldset>
+  <legend>쿠폰 (선택, 이 상품 하나 기준)</legend>
+  <label for="cthr">쿠폰 문턱 (원)</label>
+  <input id="cthr" inputmode="numeric" placeholder="예: 20000">
+  <label for="cdis">쿠폰 할인액 (원)</label>
+  <input id="cdis" inputmode="numeric" placeholder="예: 2000">
+  <label for="cart">다른 상품 합계 (원)</label>
+  <input id="cart" inputmode="numeric" placeholder="예: 0">
+</fieldset>
+
+<section id="out" aria-live="polite"></section>
+
+<section id="cartsec">
+  <h2>장바구니 판독</h2>
+  <div id="cartlist"></div>
+</section>
+
+<div id="bar" hidden role="button" aria-label="결과로 이동"></div>
+<p class="note">정가 대비 %는 보지 않습니다. 정가는 기준점 장난일 수 있어, 1ml당 가격만 비교합니다.</p>
+<footer>이 페이지는 아무 데이터도 보내지 않습니다. 올리브영 페이지를 대신 읽지 않고, 붙여 넣은 글만 해석합니다.<br>숫자는 앱 화면에서 직접 확인하세요. 실제 결제가는 앱에서 확인 · Drop · 내우주기<br>올리브영과 관계없는 비공식 계산 도구입니다.</footer>
+</main>
+
+<script>
+/*CALC*/
+const N="(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)",U="ml|㎖|g|매";
+const toN=s=>parseFloat(String(s).replace(/,/g,""));
+const nu=u=>{u=u.toLowerCase();return u==="㎖"?"ml":u};
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+const fmt2=n=>{const r=Math.round(n*100)/100,s=String(Math.abs(r)).split(".");return(r<0?"-":"")+fmt(+s[0])+(s[1]?"."+s[1]:"")};
+const t1=n=>(Math.floor(Math.abs(n)*10+1e-9)/10).toFixed(1); // 0 방향 내림
+const vre=()=>new RegExp("("+N+")\\s*("+U+")(?![A-Za-z])","gi");
+
+function coupon(total,cthr,cdis){
+  if(!(cthr>0&&cdis>0))return undefined;
+  if(total>=cthr)return{on:true,total,pay:total-cdis};
+  const gap=cthr-total;return{on:false,total,gap,save:cdis,extra:gap-cdis};
+}
+function calc(i){
+  const o={};
+  const vol=(i.main||0)+(i.gifts||[]).reduce((a,b)=>a+(b||0),0);
+  if(!(i.price>0&&vol>0))return o;
+  o.vol=vol;o.per=i.price/vol;
+  if(i.main>0)o.mainPrice=o.per*i.main;
+  if(i.uprice>0&&i.uvol>0){
+    o.uper=i.uprice/i.uvol;
+    o.pct=Math.round((o.uper-o.per)/o.uper*100*1e9)/1e9; // +면 기획이 쌈
+    o.verdict=o.pct>=15?"기획이 확실히 이득":o.pct>=5?"조금 이득":o.pct>-5?"단품이랑 비슷":"단품이 더 쌈";
+  }
+  const c=coupon((i.cart||0)+i.price,i.cthr,i.cdis);if(c)o.coupon=c;
+  return o;
+}
+
+// ---- 붙여넣기 해석 (규칙 기반, AI 없음) ----
+const OYHOST=/^https?:\/\/(?:[\w-]+\.)*(?:oliveyoung\.co\.kr|oy\.run)(?=[\/?#:]|$)/i;
+const SAME="리필|미니|본품|추가|덤|증정|포함|기획|한정|어워즈|세트|단독|용량|구성"; // 같은 제품으로 보는 말
+function parseText(text){
+  const o={url:"",goodsNo:"",name:"",main:0,unit:"",bonus:[],other:[],sale:0,list:0,notes:[]};
+  let t=String(text||"");
+  for(const m of t.match(/https?:\/\/[^\s<>"']+/g)||[]){const u=m.replace(/[)\].,;!]+$/,"");if(OYHOST.test(u)){o.url=u;break}}
+  const g=o.url.match(/goodsNo=([A-Za-z0-9]+)/);if(g)o.goodsNo=g[1];
+  t=t.replace(/https?:\/\/[^\s<>"']+/g," ");
+  const pr=[];
+  t=t.replace(/(?:(?:정가|세일가|할인가|판매가|쿠폰가|최종가|특가|가격)\s*[:：]?\s*)?(?:₩\s*(\d{1,3}(?:,\d{3})+|\d{3,})|(\d{1,3}(?:,\d{3})+|\d{3,})\s*원)/g,(m,a,b)=>{pr.push(toN(a||b));return" "});
+  t=t.replace(/\d+(?:\.\d+)?\s*%\s*(?:할인|OFF)?/gi," ").replace(/\(\s*\)/g," ");
+  const up=[...new Set(pr)].sort((a,b)=>a-b);
+  if(up.length){o.sale=up[0];if(up.length>1)o.list=up[up.length-1]}
+  if(up.length>2)o.notes.push("금액이 "+up.length+"개라 가장 낮은 값을 세일가로, 가장 높은 값을 정가로 봤어요");
+  const lines=t.split(/\n/).map(s=>s.replace(/\s+/g," ").trim()).filter(s=>s&&/[가-힣A-Za-z0-9]/.test(s));
+  const line=lines.find(s=>vre().test(s))||lines.slice().sort((a,b)=>b.length-a.length)[0]||"";
+  o.name=line.replace(/^\[?올리브영\]?\s*/,"").replace(/\s*[|·]\s*올리브영.*$/,"").replace(/^[\s\-–—~→>|·:,]+|[\s\-–—~→>|·:,]+$/g,"");
+  // SPF50+ / PA+++ 의 + 는 증정 표시가 아님
+  let s=o.name.replace(/SPF\s*\d+\+*/gi," ").replace(/PA\++/gi," ");
+  let mult=0;
+  s=s.replace(/(?<![\d.])1\s*\+\s*1(?![\d.])/,()=>{mult=1;return" "});
+  s=s.replace(new RegExp("(?<![A-Za-z\\d.,])("+N+")\\s*\\+\\s*("+N+")\\s*("+U+")(?![A-Za-z])","i"),(m,a,b,u)=>{o.bonus.push(toN(b));return" "+toN(a)+nu(u)+" "});
+  s=s.replace(new RegExp("("+N+")\\s*("+U+")\\s*[x×*]\\s*(\\d+)(?![\\d.])","i"),(m,a,u,k)=>{
+    for(let i=1;i<Math.min(+k,9);i++)o.bonus.push(toN(a));return" "+toN(a)+nu(u)+" "});
+  const m0=vre().exec(s);
+  if(m0){o.main=toN(m0[1]);o.unit=nu(m0[2])}
+  const start=m0?m0.index+m0[0].length:0,segs=[];
+  const rest=s.replace(/\+\s*([^+()\[\]]*)/g,(m,seg,idx)=>{segs.push({seg:seg.trim(),idx});return" "});
+  const SR=new RegExp("^((?:(?:리필|미니|본품|추가|덤)\\s*)*)("+N+")\\s*("+U+")(?![A-Za-z])\\s*(.*)$","i");
+  for(const {seg,idx} of segs){
+    if(!seg)continue;
+    const m=SR.exec(seg);
+    if(m&&idx>=start&&nu(m[3])===o.unit&&(!m[4]||new RegExp("^(?:"+SAME+")").test(m[4])))o.bonus.push(toN(m[2]));
+    else{const x=seg.replace(/\s*(증정|포함|사은품)\s*/g," ").trim();if(x)o.other.push(x)}
+  }
+  if(o.main){
+    const k=mult?1:/트리플/.test(rest)?2:/더블|듀오/.test(rest)?1:0;
+    if(k){
+      if(o.bonus.length)o.notes.push("1+1·더블 표시가 있지만 같은 제품 증정 용량이 따로 있어 더하지 않았어요");
+      else for(let i=0;i<k;i++)o.bonus.push(o.main);
+    }
+    const more=[...rest.matchAll(vre())].slice(1).map(m=>m[0].replace(/\s+/g,""));
+    if(more.length)o.notes.push("다른 용량 숫자도 있어요(계산에 안 넣음): "+more.join(", "));
+  }else o.notes.push("용량을 못 찾았어요. 직접 넣어 주세요");
+  if(!o.sale)o.notes.push("가격을 못 찾았어요");
+  return o;
+}
+function readLine(p,label){
+  const u=p.unit,parts=[];
+  if(p.main)parts.push((label||"본품")+" "+fmt2(p.main)+u+p.bonus.map(b=>" + 같은 제품 "+fmt2(b)+u).join(""));
+  if(p.other.length)parts.push("다른 증정 "+p.other.join(", "));
+  if(p.sale)parts.push("세일가 "+fmt(p.sale)+"원");
+  parts.push("고쳐도 됩니다");
+  return "이렇게 읽었어요: "+parts.join(" · ");
+}
+function cleanName(n){
+  return String(n||"").replace(/\([^)]*\)|\[[^\]]*\]/g," ")
+    .replace(/(?<![\d.])1\s*\+\s*1(?![\d.])/g," ")
+    .replace(new RegExp(N+"\\s*\\+\\s*"+N+"\\s*(?:"+U+")(?![A-Za-z])","gi")," ")
+    .replace(new RegExp(N+"\\s*(?:"+U+")\\s*[x×*]\\s*\\d+","gi")," ").replace(vre()," ").replace(/(?<![A-Za-z])[x×*]\s*\d+/gi," ")
+    .replace(/기획|한정|어워즈|증정|더블|듀오|트리플|리필|세트|단독|특가|본품|미니/g," ")
+    .replace(/(^|\s)\++(?=\s|$)/g," ").replace(/[,·|~]+/g," ").replace(/\s+/g," ").trim();
+}
+
+// ---- 장바구니 ----
+function mkItem(name,unit,i,r){
+  return{name:cleanName(name)||String(name||"").trim(),unit,price:i.price,vol:r.vol,per:r.per,uper:r.uper,pct:r.pct,verdict:r.verdict};
+}
+const flagged=it=>it.pct!=null&&it.pct<5;
+function cartSum(items){
+  const key=x=>x.pct==null?-1e9:x.pct;
+  const sorted=items.slice().sort((a,b)=>key(b)-key(a));
+  const total=items.reduce((a,x)=>a+x.price,0);
+  const all=items.length>0&&items.every(x=>x.uper>0);
+  const single=all?items.reduce((a,x)=>a+x.uper*x.vol,0):null;
+  return{sorted,total,single,diff:single==null?null:single-total,missing:items.filter(x=>!(x.uper>0)).length};
+}
+function pctText(it){
+  if(it.pct==null)return"단품 가격 없음";
+  const a=t1(it.pct);
+  if(it.pct>=5)return"단품보다 "+a+"% 쌈("+(it.pct>=15?"확실히 이득":"조금 이득")+")";
+  if(it.pct>-5)return"단품이랑 비슷("+a+"% "+(it.pct>=0?"쌈":"비쌈")+")";
+  return"단품이 더 쌈(기획이 "+a+"% 비쌈)";
+}
+function oneLine(it){
+  return(it.name?it.name+" 기획":"기획 세트")+" · 1"+it.unit+"당 "+fmt2(it.per)+"원 · "+pctText(it)+" · 기획 세트 판독기";
+}
+function cartText(items,cthr,cdis){
+  const c=cartSum(items);
+  let h="장바구니 "+items.length+"개 · 합계 "+fmt(c.total)+"원";
+  if(c.single!=null)h+=" · 단품으로 샀다면 "+fmt(c.single)+"원("+(c.diff>=0?fmt(c.diff)+"원 덜 씀":fmt(-c.diff)+"원 더 씀")+")";
+  const k=coupon(c.total,cthr,cdis);
+  if(k&&!k.on)h+=" · 쿠폰까지 "+fmt(k.gap)+"원 남음(더 쓰는 돈 "+fmt(k.extra)+"원)";
+  return h+" · 기획 세트 판독기\n"+c.sorted.map((x,i)=>(i+1)+". "+(x.name||"기획 세트")+" · "+fmt(x.price)+"원 · 1"+x.unit+"당 "+fmt2(x.per)+"원 · "+pctText(x)).join("\n");
+}
+/*END*/
+
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id),KEY="oy-set-checker",CKEY="oy-set-checker-cart";
+const GOODS="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=",FIND="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=";
+const ids=["paste","paste2","name","price","main","unit","other","uprice","uvol","cthr","cdis","cart"];
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,""));return isNaN(n)?0:n};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nosave=/[?&]demo=/.test(location.search); // 예시 모드는 저장 안 함
+let link={url:"",goodsNo:""},rd="",rd2="",items=[],kc={thr:"",dis:""};
+function giftInput(v){const e=document.createElement("input");e.className="g";e.inputMode="decimal";e.placeholder="예: 30";e.value=v==null?"":v;e.style.marginTop="6px";e.oninput=render;$("gifts").appendChild(e)}
+function setGifts(a){$("gifts").innerHTML="";(a&&a.length?a:[""]).forEach(giftInput)}
+function state(){const s={link,rd,rd2,kc};ids.forEach(k=>s[k]=$(k).value);s.gifts=[...document.querySelectorAll(".g")].map(e=>e.value);return s}
+function load(s){ids.forEach(k=>$(k).value=s[k]||(k==="unit"?"ml":""));setGifts(s.gifts);link=s.link||{url:"",goodsNo:""};rd=s.rd||"";rd2=s.rd2||"";kc=s.kc||{thr:"",dis:""};render()}
+function readHtml(p,label){
+  let h="<b>"+esc(readLine(p,label)).replace("이렇게 읽었어요:","이렇게 읽었어요:</b>");
+  if(p.list)h+=' <span class="gr">· 정가 '+fmt(p.list)+'원은 계산에 쓰지 않음</span>';
+  return h+p.notes.map(n=>'<br><span class="nt">'+esc(n)+"</span>").join("");
+}
+function fillMain(text){
+  if(!text.trim()){rd="";link={url:"",goodsNo:""};return}
+  const p=parseText(text);
+  $("name").value=p.name;$("price").value=p.sale||"";$("main").value=p.main||"";if(p.unit)$("unit").value=p.unit;
+  setGifts(p.bonus);$("other").value=p.other.join(", ");
+  $("uprice").value="";$("uvol").value="";$("paste2").value="";rd2=""; // 새 상품이라 이전 단품 값은 비움
+  link={url:p.url,goodsNo:p.goodsNo};rd=readHtml(p);
+}
+function fillSingle(text){
+  if(!text.trim()){rd2="";return}
+  const p=parseText(text),vol=p.main+p.bonus.reduce((a,b)=>a+b,0);
+  $("uprice").value=p.sale||"";$("uvol").value=vol||"";
+  rd2=readHtml(p,"단품");
+  if(p.unit&&$("unit").value!==p.unit)rd2+='<br><span class="nt">기획 세트 단위('+esc($("unit").value)+')와 달라요. 확인하세요</span>';
+}
+function cur(){
+  const s=state(),u=s.unit;
+  const i={price:num(s.price),main:num(s.main),gifts:s.gifts.map(num),uprice:num(s.uprice),uvol:num(s.uvol),cthr:num(s.cthr),cdis:num(s.cdis),cart:num(s.cart)};
+  const r=calc(i);return{s,u,i,r,item:r.per?mkItem(s.name,u,i,r):null};
+}
+function render(){
+  const{s,u,r,item}=cur();if(!nosave)try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+  $("read").hidden=!rd;$("read").innerHTML=rd;$("read2").hidden=!rd2;$("read2").innerHTML=rd2;
+  const url=link.url||(link.goodsNo?GOODS+link.goodsNo:"");
+  $("open").hidden=!url;if(url)$("open").href=url;
+  const q=cleanName($("name").value);$("find").hidden=!q;if(q)$("find").href=FIND+encodeURIComponent(q);
+  let h="<h2>결과</h2>";
+  if(!r.per)h+='<p class="l">세일가와 본품 용량을 넣으면 계산합니다.</p>';
+  else{
+    h+=`<p class="big">기획 1${u}당 ${fmt2(r.per)}원</p>`;
+    if(r.uper){
+      h+=`<p class="l">단품 1${u}당 ${fmt2(r.uper)}원</p>`;
+      h+=`<p class="l">기획이 단품보다 ${t1(r.pct)}% ${r.pct>=0?"싸다":"비싸다"}</p>`;
+      if(r.mainPrice)h+=`<p class="l">증정 없이 본품만 산다고 치면 실제 본품 가격은 ${fmt(r.mainPrice)}원 꼴</p>`;
+      h+=`<div class="verdict${r.pct<5?' warn':''}">${r.verdict}</div>`;
+    }else h+='<p class="l">비교할 단품 가격을 넣어 주세요.</p>';
+    h+='<div class="tools"><button type="button" id="copy1">결과 한 줄 복사</button><button type="button" id="addc">장바구니에 담기</button></div>';
+  }
+  const c=r.coupon;
+  if(c){
+    h+="<h2 style='margin-top:20px'>쿠폰</h2>"+couponHtml(c);
+  }
+  $("out").innerHTML=h;
+  const b=$("bar");
+  if(!r.per){b.hidden=true}else{b.hidden=false;b.innerHTML=`<span>1${u}당 ${fmt2(r.per)}원</span>`+(r.uper?`<span class="verdict${r.pct<5?' warn':''}">${r.verdict}</span>`:'<span style="color:#888;font-weight:400">단품 가격 넣으면 판정</span>')}
+}
+function couponHtml(c){
+  let h=`<p class="l">합계 ${fmt(c.total)}원</p>`;
+  if(c.on)return h+`<p class="l"><b>쿠폰 적용됨, 실제 결제 ${fmt(c.pay)}원</b></p>`;
+  const x=c.extra>0?`<span class="warn-t">(더 쓰는 돈 ${fmt(c.extra)}원)</span>`:`(쿠폰 쪽이 ${fmt(-c.extra)}원 이득)`;
+  return h+`<p class="l">쿠폰 문턱까지 ${fmt(c.gap)}원 남음</p><p class="l"><b>${fmt(c.gap)}원을 더 담아 ${fmt(c.save)}원 아끼는 셈 ${x}</b></p>`;
+}
+function saveCart(){if(!nosave)try{localStorage.setItem(CKEY,JSON.stringify({items,kc}))}catch(e){}}
+function renderCart(){
+  saveCart();
+  if(!items.length){$("cartlist").innerHTML='<p class="l">위 결과에서 「장바구니에 담기」를 누르면 여기 쌓입니다.</p>';return}
+  const c=cartSum(items);
+  let h=c.sorted.map(x=>`<div class="crow${flagged(x)?' flag':''}"><b>${esc(x.name||"기획 세트")}</b>${x.verdict?`<span class="chip${flagged(x)?' warn':''}">${esc(x.verdict.replace("기획이 ",""))}</span>`:'<span class="gr" style="font-size:12px">단품 없음</span>'}<span class="d">${fmt(x.price)}원 · 1${x.unit}당 ${fmt2(x.per)}원${x.uper?` · 단품 ${fmt2(x.uper)}원 · ${t1(x.pct)}% ${x.pct>=0?"쌈":"비쌈"}`:""}</span><button type="button" data-rm="${x.id}">삭제</button></div>`).join("");
+  h+=`<p class="l" style="margin-top:12px">합계 <b>${fmt(c.total)}원</b></p>`;
+  if(c.single!=null)h+=`<p class="l">단품으로 샀다면 <b>${fmt(c.single)}원</b> · 기획으로 ${c.diff>=0?`${fmt(c.diff)}원 덜 씀`:`<span class="warn-t">${fmt(-c.diff)}원 더 씀</span>`}</p>`;
+  else h+=`<p class="l gr">단품 가격이 없는 상품이 ${c.missing}개 있어 단품 합계는 비교하지 않습니다.</p>`;
+  h+=`<label for="kthr">장바구니 쿠폰 문턱 (원)</label><input id="kthr" inputmode="numeric" value="${esc(kc.thr)}"><label for="kdis">쿠폰 할인액 (원)</label><input id="kdis" inputmode="numeric" value="${esc(kc.dis)}"><div id="kout"></div>`;
+  h+='<div class="tools"><button type="button" id="copyc">장바구니 요약 복사</button></div>';
+  $("cartlist").innerHTML=h;kcoupon();
+}
+function kcoupon(){
+  const c=coupon(cartSum(items).total,num(kc.thr),num(kc.dis));
+  $("kout").innerHTML=c?couponHtml(c):"";
+}
+async function copy(text,btn){
+  const o=btn.textContent;
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();
+    try{document.execCommand("copy")}catch(e2){}t.remove();
+  }
+  btn.textContent="복사했어요";setTimeout(()=>btn.textContent=o,1500);
+}
+let seq=0;
+function addItem(it){items.push({...it,id:Date.now()*100+(seq++%100)})}
+ids.forEach(k=>$(k).oninput=render);
+$("paste").oninput=()=>{fillMain($("paste").value);render()};
+$("paste2").oninput=()=>{fillSingle($("paste2").value);render()};
+$("bar").onclick=()=>$("out").scrollIntoView({behavior:"smooth"});$("unit").onchange=render;
+$("addgift").onclick=()=>giftInput("");
+$("clear").onclick=()=>{$("exlabel").hidden=true;load({})};
+$("out").onclick=e=>{
+  const{item}=cur();if(!item)return;
+  if(e.target.id==="copy1")copy(oneLine(item),e.target);
+  if(e.target.id==="addc"){addItem(item);renderCart();e.target.textContent="담았어요";setTimeout(()=>{const b=$("addc");if(b)b.textContent="장바구니에 담기"},1500)}
+};
+$("cartlist").onclick=e=>{
+  const rm=e.target.dataset&&e.target.dataset.rm;
+  if(rm){items=items.filter(x=>String(x.id)!==rm);renderCart()}
+  if(e.target.id==="copyc")copy(cartText(items,num(kc.thr),num(kc.dis)),e.target);
+};
+$("cartlist").oninput=e=>{if(e.target.id==="kthr")kc.thr=e.target.value;if(e.target.id==="kdis")kc.dis=e.target.value;saveCart();kcoupon()};
+// 예시: 모두 지어낸 이름·숫자
+const DEMO_A="예시 가나다 수분 세럼 50ml 한정기획 (+30ml 증정) 정가 52,000원 세일가 34,220원\nhttps://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000000000",DEMO_B="예시 가나다 수분 세럼 50ml 25,000원";
+function demo(){load({});$("exlabel").hidden=false;$("paste").value=DEMO_A;fillMain(DEMO_A);$("paste2").value=DEMO_B;fillSingle(DEMO_B);render()}
+function demoCart(){
+  items=[];
+  [["예시 가나다 수분 세럼 50ml (+30ml 증정)",34220,50,[30],25000,50,"ml"],["예시 라마바 마스크팩 10+2매",9900,10,[2],10000,10,"매"],["예시 사아자 선크림 50ml",30500,50,[],30000,50,"ml"]].forEach(([n,price,main,gifts,uprice,uvol,u])=>{
+    const i={price,main,gifts,uprice,uvol},r=calc(i);addItem(mkItem(n,u,i,r));
+  });
+  kc={thr:"100000",dis:"10000"};$("exlabel").hidden=false;renderCart();
+}
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+try{const c=JSON.parse(localStorage.getItem(CKEY)||"{}");items=c.items||[];kc=c.kc||kc}catch(e){}
+if(/[?&]demo=cart/.test(location.search)){load({});demoCart()}
+else if(/[?&]demo=1/.test(location.search)){renderCart();demo()}
+else{load(saved);renderCart()}
+}
+</script>
+</body>
+</html>
